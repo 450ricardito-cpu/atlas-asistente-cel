@@ -380,11 +380,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun handleCommand(rawCmd: String) {
-        val cleaned = rawCmd.replace(Regex("^(oye\s+)?atlas[,\s]*", RegexOption.IGNORE_CASE), "").trim()
+        val cleaned = rawCmd.replace(Regex("^(oye\\s+)?atlas[,\\s]*", RegexOption.IGNORE_CASE), "").trim()
         val cmd = if (cleaned.isNotEmpty()) cleaned else rawCmd
-        tvResponse.text = "Tú: $rawCmd
-
-Pensando..."
+        tvResponse.text = "Tú: $rawCmd\n\nPensando..."
 
         val low = cmd.lowercase()
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
@@ -393,9 +391,7 @@ Pensando..."
             CoroutineScope(Dispatchers.IO).launch {
                 val ans = organizePhoneFiles()
                 withContext(Dispatchers.Main) {
-                    tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+                    tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
                     speak(ans)
                 }
             }
@@ -406,9 +402,7 @@ ATLAS: $ans"
             CoroutineScope(Dispatchers.IO).launch {
                 val ans = searchPhoneFiles(q)
                 withContext(Dispatchers.Main) {
-                    tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+                    tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
                     speak(ans)
                 }
             }
@@ -416,32 +410,24 @@ ATLAS: $ans"
         }
         if (low.contains("segundo plano") || low.contains("cierra app") || low.contains("cerrar app") || low.contains("limpia la ram") || low.contains("limpiar ram")) {
             val ans = cleanBackgroundApps()
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
         if (low.startsWith("anota ") || low.startsWith("anotar ")) {
             val note = cmd.substringAfter(" ").trim()
             val old = prefs.getString("notes", "") ?: ""
-            val updated = "$old
-• $note".trim()
+            val updated = "$old\n• $note".trim()
             prefs.edit().putString("notes", updated).apply()
             val ans = "Anotado en tus notas: $note"
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
         if (low.contains("mis notas") || low.contains("lee notas") || low.contains("lee mis notas")) {
             val notes = prefs.getString("notes", "") ?: ""
-            val ans = if (notes.isEmpty()) "Todavía no tienes notas guardadas." else "Tus notas:
-$notes"
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            val ans = if (notes.isEmpty()) "Todavía no tienes notas guardadas." else "Tus notas:\n$notes"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
@@ -450,18 +436,14 @@ ATLAS: $ans"
             val url = if (q.isEmpty()) "https://m.youtube.com" else "https://m.youtube.com/results?search_query=${Uri.encode(q)}"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             val ans = "Dale, abriendo YouTube."
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
         if (low.contains("trading") || low.contains("abre atlas")) {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://atlas-2-qfphrrr5pbib9uubspqfs5.streamlit.app")))
             val ans = "Abriendo ATLAS Trading."
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
@@ -469,9 +451,7 @@ ATLAS: $ans"
         val apiKey = prefs.getString("gemini_key", "") ?: ""
         if (apiKey.isEmpty()) {
             val ans = "Toca el botón Clave arriba para pegar tu clave gratuita de Gemini y poder conversar."
-            tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+            tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
             speak(ans)
             return
         }
@@ -479,9 +459,7 @@ ATLAS: $ans"
         CoroutineScope(Dispatchers.IO).launch {
             val ans = askGemini(apiKey, cmd)
             withContext(Dispatchers.Main) {
-                tvResponse.text = "Tú: $rawCmd
-
-ATLAS: $ans"
+                tvResponse.text = "Tú: $rawCmd\n\nATLAS: $ans"
                 speak(ans)
             }
         }
@@ -489,19 +467,14 @@ ATLAS: $ans"
 
     private fun askGemini(apiKey: String, prompt: String): String {
         history.add("Ricardo: $prompt")
-        val ctx = history.takeLast(6).joinToString("
-")
+        val ctx = history.takeLast(6).joinToString("\n")
         val sys = "Eres ATLAS, asistente personal de Ricardo en Venezuela. Hablas español venezolano fluido, natural y cercano. Responde en 1 a 3 frases directas sin asteriscos ni listas."
         val bodyJson = JSONObject().apply {
             put("contents", JSONArray().apply {
                 put(JSONObject().apply {
                     put("parts", JSONArray().apply {
                         put(JSONObject().apply {
-                            put("text", "$sys
-
-$ctx
-
-ATLAS:")
+                            put("text", "$sys\n\n$ctx\n\nATLAS:")
                         })
                     })
                 })
