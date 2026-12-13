@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#08090E"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:letterSpacing="0.12"
+            android:text="● LISTO"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnTrading"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#181B24"
+            android:text="Trading"
+            android:textAllCaps="false"
+            android:textColor="#F8FAFC"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnKey"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#181B24"
+            android:text="Clave"
+            android:textAllCaps="false"
+            android:textColor="#EF4444"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <com.rojascorp.atlasassistant.AtlasOrbView
+        android:id="@+id/orbView"
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:layout_marginTop="4dp" />
+
+    <TextView
+        android:id="@+id/tvMainMsg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingHorizontal="8dp"
+        android:paddingBottom="10dp"
+        android:text="Iniciando ATLAS..."
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <ScrollView
+        android:id="@+id/scrollChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#0F1118"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvResponse"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Toca el micrófono o escribe lo que necesites: notas, YouTube, clima o cualquier pregunta."
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etInput"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:background="#151822"
+            android:hint="Escribe o habla con ATLAS..."
+            android:imeOptions="actionSend"
+            android:inputType="text"
+            android:paddingHorizontal="14dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#64748B"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnMic"
+            android:layout_width="50dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#1E293B"
+            android:text="🎙"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnSend"
+            android:layout_width="56dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#DC2626"
+            android:text="➤"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+</LinearLayout>
